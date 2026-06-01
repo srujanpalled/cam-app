@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ProCam</string>
+
+    <!-- Permissions -->
+    <string name="permission_camera_title">Camera Access Required</string>
+    <string name="permission_camera_message">ProCam needs camera access to capture photos. Please grant camera permission in Settings.</string>
+    <string name="permission_denied">Permission denied. Some features may not work.</string>
+    <string name="open_settings">Open Settings</string>
+
+    <!-- Manual control labels -->
+    <string name="control_auto">AUTO</string>
+    <string name="control_iso">ISO</string>
+    <string name="control_shutter">SHUTTER</string>
+    <string name="control_wb">WB</string>
+    <string name="control_focus">FOCUS</string>
+
+    <!-- Control values -->
+    <string name="iso_value">ISO %d</string>
+    <string name="shutter_value">%s s</string>
+    <string name="wb_value">%d K</string>
+    <string name="focus_value_infinity">∞</string>
+    <string name="focus_value">%.2f m</string>
+
+    <!-- Camera info -->
+    <string name="camera_primary">Main</string>
+    <string name="camera_ultrawide">Ultra Wide</string>
+    <string name="camera_unknown">Camera</string>
+    <string name="hardware_level">HW Level: %s</string>
+
+    <!-- Actions -->
+    <string name="capture">Capture</string>
+    <string name="switch_camera">Switch Lens</string>
+    <string name="settings">Settings</string>
+    <string name="flash_toggle">Flash</string>
+    <string name="gallery">Gallery</string>
+
+    <!-- Status -->
+    <string name="photo_saved">Photo saved</string>
+    <string name="photo_save_failed">Failed to save photo</string>
+    <string name="camera_error">Camera error occurred</string>
+    <string name="camera_disconnected">Camera disconnected</string>
+    <string name="isp_overrides_active">ISP overrides active</string>
+
+    <!-- Modes -->
+    <string name="mode_photo">Photo</string>
+    <string name="mode_video">Video</string>
+    <string name="mode_night">Night</string>
+    <string name="mode_beauty">Beauty</string>
+    <string name="mode_timelapse">Timelapse</string>
+    <string name="mode_pro">Pro</string>
+</resources>

@@ -1,0 +1,40 @@
+#version 310 es
+// GPU Histogram Compute Shader
+// From spec Section 5: Viewfinder Histogram Overlay
+// Executes parallel reduction to compute 256-bin luminance histogram.
+// Output buffer is read as vertex data for the live histogram overlay.
+// Zero CPU overhead — computed entirely on Mali-G68 GPU.
+
+layout(local_size_x = 16, local_size_y = 16) in;
+
+uniform sampler2D u_CameraTexture;
+uniform ivec2 u_ImageSize;  // Width, Height of the camera frame
+
+// Histogram bins: 256 for luminance, 256 each for R/G/B channels = 1024 total
+layout(std430, binding = 0) buffer HistogramBuffer {
+    uint histogramData[1024]; // [0..255] = luma, [256..511] = R, [512..767] = G, [768..1023] = B
+};
+
+const vec3 LUMA_WEIGHTS = vec3(0.2126, 0.7152, 0.0722);
+
+void main() {
+    ivec2 pixelCoord = ivec2(gl_GlobalInvocationID.xy);
+
+    if (pixelCoord.x >= u_ImageSize.x || pixelCoord.y >= u_ImageSize.y) {
+        return;
+    }
+
+    // Normalize coordinates for texture sampling
+    vec2 uv = (vec2(pixelCoord) + 0.5) / vec2(u_ImageSize);
+    vec4 color = texture(u_CameraTexture, uv);
+
+    // Calculate luminance bin
+    float luminance = dot(color.rgb, LUMA_WEIGHTS);
+    uint lumaBin = clamp(uint(luminance * 255.0), 0u, 255u);
+
+    // Atomic increment for each channel
+    atomicAdd(histogramData[lumaBin], 1u);           // Luminance
+    atomicAdd(histogramData[256u + uint(color.r * 255.0)], 1u); // Red
+    atomicAdd(histogramData[512u + uint(color.g * 255.0)], 1u); // Green
+    atomicAdd(histogramData[768u + uint(color.b * 255.0)], 1u); // Blue
+}

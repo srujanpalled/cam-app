@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!-- Camera Preview (full screen behind all UI) -->
+    <TextureView
+        android:id="@+id/texture_preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Grid Overlay (3x3 rule of thirds, toggled on/off) -->
+    <com.srujan.procam.ui.GridOverlayView
+        android:id="@+id/grid_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- ===== TOP BAR ===== -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/top_bar_height"
+        android:layout_gravity="top"
+        android:background="@color/surface_overlay"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_sm">
+
+        <!-- Flash Toggle -->
+        <ImageButton
+            android:id="@+id/btn_flash"
+            android:layout_width="@dimen/top_bar_height"
+            android:layout_height="@dimen/top_bar_height"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/flash_toggle"
+            android:padding="@dimen/top_bar_icon_padding"
+            android:src="@drawable/ic_flash_off"
+            app:tint="@color/text_primary" />
+
+        <!-- ISP Override Indicator -->
+        <TextView
+            android:id="@+id/label_isp_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/isp_overrides_active"
+            android:textColor="@color/accent_primary"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.05" />
+
+        <!-- Hardware Level Badge -->
+        <TextView
+            android:id="@+id/label_hw_level"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/spacing_sm"
+            android:textColor="@color/text_secondary"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            tools:text="LIMITED" />
+
+        <!-- Settings -->
+        <ImageButton
+            android:id="@+id/btn_settings"
+            android:layout_width="@dimen/top_bar_height"
+            android:layout_height="@dimen/top_bar_height"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/settings"
+            android:padding="@dimen/top_bar_icon_padding"
+            android:src="@drawable/ic_settings"
+            app:tint="@color/text_primary" />
+    </LinearLayout>
+
+    <!-- ===== EXPOSURE INFO OVERLAY (center) ===== -->
+    <LinearLayout
+        android:id="@+id/exposure_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="64dp"
+        android:background="@drawable/bg_pill"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingVertical="@dimen/spacing_xs"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/label_exposure_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            tools:text="ISO 400  1/125s  5500K  f/1.8" />
+    </LinearLayout>
+
+    <!-- ===== BOTTOM CONTROLS AREA ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:background="@color/surface_overlay">
+
+        <!-- Manual Controls Panel -->
+        <com.srujan.procam.ui.ManualControlsView
+            android:id="@+id/manual_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingTop="@dimen/spacing_sm" />
+
+        <!-- Mode Selector Strip -->
+        <HorizontalScrollView
+            android:id="@+id/mode_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/mode_strip_height"
+            android:scrollbars="none"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/mode_strip"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/spacing_lg">
+
+                <TextView
+                    android:id="@+id/mode_photo"
+                    style="@style/ModeTab"
+                    android:text="@string/mode_photo" />
+
+                <TextView
+                    android:id="@+id/mode_video"
+                    style="@style/ModeTab"
+                    android:text="@string/mode_video" />
+
+                <TextView
+                    android:id="@+id/mode_night"
+                    style="@style/ModeTab"
+                    android:text="@string/mode_night" />
+
+                <TextView
+                    android:id="@+id/mode_beauty"
+                    style="@style/ModeTab"
+                    android:text="@string/mode_beauty" />
+
+                <TextView
+                    android:id="@+id/mode_timelapse"
+                    style="@style/ModeTab"
+                    android:text="@string/mode_timelapse" />
+
+                <TextView
+                    android:id="@+id/mode_pro"
+                    style="@style/ModeTab"
+                    android:text="@string/mode_pro" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Shutter Row: Gallery Thumb | Shutter Button | Lens Switch -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/bottom_bar_height"
+            android:paddingHorizontal="@dimen/spacing_xl">
+
+            <!-- Gallery Thumbnail -->
+            <ImageView
+                android:id="@+id/btn_gallery"
+                android:layout_width="@dimen/gallery_thumb_size"
+                android:layout_height="@dimen/gallery_thumb_size"
+                android:layout_gravity="center_vertical|start"
+                android:background="@drawable/bg_gallery_thumb"
+                android:clipToOutline="true"
+                android:contentDescription="@string/gallery"
+                android:scaleType="centerCrop" />
+
+            <!-- Shutter Button -->
+            <FrameLayout
+                android:id="@+id/btn_shutter"
+                android:layout_width="@dimen/shutter_button_size"
+                android:layout_height="@dimen/shutter_button_size"
+                android:layout_gravity="center"
+                android:contentDescription="@string/capture">
+
+                <!-- Outer ring -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/shutter_ring" />
+
+                <!-- Inner fill -->
+                <View
+                    android:id="@+id/shutter_inner"
+                    android:layout_width="@dimen/shutter_button_inner"
+                    android:layout_height="@dimen/shutter_button_inner"
+                    android:layout_gravity="center"
+                    android:background="@drawable/shutter_fill" />
+            </FrameLayout>
+
+            <!-- Lens Switch Button -->
+            <ImageButton
+                android:id="@+id/btn_switch_lens"
+                android:layout_width="@dimen/gallery_thumb_size"
+                android:layout_height="@dimen/gallery_thumb_size"
+                android:layout_gravity="center_vertical|end"
+                android:background="@drawable/bg_circle_button"
+                android:contentDescription="@string/switch_camera"
+                android:padding="10dp"
+                android:src="@drawable/ic_switch_camera"
+                app:tint="@color/text_primary" />
+
+        </FrameLayout>
+
+        <!-- Bottom safe area spacer -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/spacing_md" />
+
+    </LinearLayout>
+
+    <!-- Active Camera Label (above bottom controls) -->
+    <TextView
+        android:id="@+id/label_active_camera"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="280dp"
+        android:background="@drawable/bg_pill"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/accent_primary"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-medium"
+        android:visibility="gone"
+        tools:text="MAIN · 50MP"
+        tools:visibility="visible" />
+
+</FrameLayout>

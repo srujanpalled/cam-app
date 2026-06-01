@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Control panel -->
+    <dimen name="control_panel_height">180dp</dimen>
+    <dimen name="control_tab_height">36dp</dimen>
+    <dimen name="control_tab_padding_h">16dp</dimen>
+    <dimen name="control_tab_margin">4dp</dimen>
+    <dimen name="control_tab_corner">18dp</dimen>
+    <dimen name="control_value_text_size">14sp</dimen>
+    <dimen name="control_label_text_size">11sp</dimen>
+
+    <!-- Shutter button -->
+    <dimen name="shutter_button_size">72dp</dimen>
+    <dimen name="shutter_button_inner">60dp</dimen>
+    <dimen name="shutter_ring_width">4dp</dimen>
+
+    <!-- Top bar -->
+    <dimen name="top_bar_height">56dp</dimen>
+    <dimen name="top_bar_icon_size">28dp</dimen>
+    <dimen name="top_bar_icon_padding">14dp</dimen>
+
+    <!-- Bottom bar -->
+    <dimen name="bottom_bar_height">100dp</dimen>
+    <dimen name="mode_strip_height">40dp</dimen>
+
+    <!-- General spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <!-- Gallery thumbnail -->
+    <dimen name="gallery_thumb_size">44dp</dimen>
+    <dimen name="gallery_thumb_corner">8dp</dimen>
+
+    <!-- Slider -->
+    <dimen name="slider_height">48dp</dimen>
+    <dimen name="slider_thumb_radius">10dp</dimen>
+    <dimen name="slider_track_height">3dp</dimen>
+
+    <!-- Histogram overlay (spec Section 5) -->
+    <dimen name="histogram_width">160dp</dimen>
+    <dimen name="histogram_height">100dp</dimen>
+    <dimen name="control_padding">12dp</dimen>
+</resources>
